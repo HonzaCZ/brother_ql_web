@@ -70,6 +70,26 @@ Copy service file, reload system, enable and start the service
     systemctl enable brother_ql_web
     systemctl start brother_ql_web
 
+### Docker
+
+Build and run with Docker Compose (edit the printer settings in `docker-compose.yml` first):
+
+    docker compose up -d --build
+
+Or with plain Docker:
+
+    docker build -t brother_ql_web .
+    docker run -d -p 8013:8013 \
+        -e BROTHER_QL_WEB_PRINTER_MODEL=QL-820NWB \
+        -e BROTHER_QL_WEB_PRINTER_PRINTER=tcp://192.168.1.33:9100 \
+        brother_ql_web
+
+Any setting from `config.py` can be set as an environment variable with the `BROTHER_QL_WEB_` prefix.
+Values are parsed as JSON, so `50` becomes a number; write `'"29"'` to keep a numeric-looking string.
+You can also mount a config file at `/app/instance/application.py`.
+For a USB printer, pass the device through, e.g. `--device /dev/usb/lp0` with `PRINTER_PRINTER=file:///dev/usb/lp0`.
+Extra fonts can be mounted into a folder named by `FONT_FOLDER`.
+
 ### Usage
 
 Once it's running, access the web interface by opening the page with your browser.

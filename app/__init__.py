@@ -21,6 +21,9 @@ def create_app(config_class=Config):
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_object(config_class)
     app.config.from_pyfile('application.py', silent=True)
+    # Environment variables like BROTHER_QL_WEB_PRINTER_MODEL override the above
+    # (values are parsed as JSON when possible, so numbers become ints).
+    app.config.from_prefixed_env('BROTHER_QL_WEB')
 
     app.logger.setLevel(app.config['LOG_LEVEL'])
 

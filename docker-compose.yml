@@ -1,0 +1,22 @@
+services:
+  brother_ql_web:
+    build: .
+    image: brother_ql_web
+    restart: unless-stopped
+    ports:
+      - "8013:8013"
+    environment:
+      BROTHER_QL_WEB_PRINTER_MODEL: QL-800
+      BROTHER_QL_WEB_PRINTER_PRINTER: file:///dev/usb/lp0
+      # Any other setting from config.py can be set the same way, e.g.:
+      # Values are parsed as JSON, so numbers become ints; to keep a string
+      # that looks like a number, quote it inside: '"29"'
+      # BROTHER_QL_WEB_LABEL_DEFAULT_FONT_SIZE: 50
+      # BROTHER_QL_WEB_LABEL_DEFAULT_SIZE: '"29"'
+      # BROTHER_QL_WEB_FONT_FOLDER: /fonts
+    # volumes:
+    #   - ./instance:/app/instance:ro   # alternative: instance/application.py
+    #   - ./fonts:/fonts:ro             # extra fonts (set FONT_FOLDER to /fonts)
+    # For a USB-connected printer (PRINTER_PRINTER=file:///dev/usb/lp0):
+    devices:
+      - /dev/usb/lp0:/dev/usb/lp0

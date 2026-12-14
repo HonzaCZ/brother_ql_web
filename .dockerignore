@@ -1,0 +1,13 @@
+.git
+.gitignore
+.editorconfig
+.venv
+venv
+env
+instance
+screenshots
+systemd
+Dockerfile
+docker-compose.yml
+**/__pycache__
+**/*.py[cod]
